@@ -1,0 +1,107 @@
+# Model routes used by the runner.
+#
+# The loader reads only the fields of homogap.providers.ModelSpec (id,
+# api_model, provider, family, parameter_count_b, reasoning_effort,
+# seed_supported, require_parameters); other keys are metadata for the reader.
+#
+# Two routes were served by a provider-hosted alias rather than by the public
+# model id, so they are given neutral ids here. Their reported families are
+# preserved because they matter for reading the results.
+#
+# Point HOMOGAP_API_BASE_URL at an OpenAI-compatible endpoint and adjust the
+# api_model strings to that endpoint's names before running anything.
+
+models:
+  - id: model_01
+    provider: openai_compatible
+    api_model: qwen/qwen3.5-9b
+    family: qwen3.5
+    parameter_count_b: 9
+    reasoning_effort: none
+    main_matrix: true
+
+  - id: model_02
+    provider: openai_compatible
+    api_model: qwen/qwen3.5-27b
+    family: qwen3.5
+    parameter_count_b: 27
+    reasoning_effort: none
+    main_matrix: true
+
+  - id: model_03
+    provider: openai_compatible
+    api_model: qwen/qwen3.5-35b-a3b
+    family: qwen3.5
+    parameter_count_b: 35
+    active_parameter_count_b: 3
+    architecture: moe
+    reasoning_effort: none
+    main_matrix: true
+
+  - id: model_04
+    provider: openai_compatible
+    api_model: qwen/qwen3.5-122b-a10b
+    family: qwen3.5
+    parameter_count_b: 122
+    active_parameter_count_b: 10
+    architecture: moe
+    reasoning_effort: none
+    main_matrix: true
+
+  - id: model_05
+    provider: openai_compatible
+    api_model: qwen/qwen3.5-397b-a17b
+    family: qwen3.5
+    parameter_count_b: 397
+    active_parameter_count_b: 17
+    architecture: moe
+    reasoning_effort: none
+    main_matrix: true
+
+  - id: model_06
+    provider: openai_compatible
+    api_model: hosted/model-a
+    family: qwen3.6
+    snapshot_note: "Provider-hosted alias; the endpoint identified a member of the Qwen3.6 family. Route neutralised in this copy."
+    main_matrix: true
+
+  - id: model_07
+    provider: openai_compatible
+    api_model: hosted/model-b
+    family: deepseek-v4
+    snapshot_note: "Provider-hosted alias; the endpoint identified a member of the DeepSeek-V4 family. Route neutralised in this copy."
+    main_matrix: true
+
+  - id: model_08
+    provider: openai_compatible
+    api_model: mistralai/ministral-3b-2512
+    family: ministral3
+    parameter_count_b: 3
+    main_matrix: true
+
+  - id: model_09
+    provider: openai_compatible
+    api_model: mistralai/ministral-8b-2512
+    family: ministral3
+    parameter_count_b: 8
+    main_matrix: true
+
+  - id: model_10
+    provider: openai_compatible
+    api_model: mistralai/ministral-14b-2512
+    family: ministral3
+    parameter_count_b: 14
+    main_matrix: true
+
+  - id: model_11
+    provider: openai_compatible
+    api_model: mistralai/mistral-large-2512
+    family: mistral3
+    main_matrix: true
+
+  - id: model_12
+    provider: openai_compatible
+    api_model: google/gemma-4-31b-it
+    family: gemma4
+    parameter_count_b: 31
+    main_matrix: true

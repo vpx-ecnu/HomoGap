@@ -1,0 +1,17 @@
+# local configuration and secrets
+.env
+
+# generated stimuli and run artefacts
+data/
+*.parquet
+*.jsonl.tmp
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

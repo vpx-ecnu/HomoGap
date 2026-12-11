@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "Decodable Semantics, Divergent Decisions: Plural Homogeneity in Language Models"
+message: "If you use this code or the accompanying data, please cite the paper below."
+type: software
+authors:
+  - family-names: Liu
+    given-names: Fengrui
+  - family-names: Huang
+    given-names: Ruiyang
+  - family-names: Li
+    given-names: Yang
+repository-code: "https://github.com/vpx-ecnu/HomoGap"
+license: MIT
+abstract: >-
+  Reference implementation for a controlled study of plural homogeneity and
+  non-maximality: stimulus generation, prompts, response parsers, metric
+  definitions and a resumable request runner.
+keywords:
+  - plural semantics
+  - non-maximality
+  - homogeneity
+  - language models
+preferred-citation:
+  type: conference-paper
+  title: "Decodable Semantics, Divergent Decisions: Plural Homogeneity in Language Models"
+  authors:
+    - family-names: Liu
+      given-names: Fengrui
+    - family-names: Huang
+      given-names: Ruiyang
+    - family-names: Li
+      given-names: Yang
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027

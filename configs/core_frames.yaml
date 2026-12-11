@@ -1,0 +1,73 @@
+# The first 48 frames form Development (8) + Test (40); the final 12 are Challenge.
+# Predicate phrases were chosen to be distributive, non-vague, and truth-conditionally reversible.
+main:
+  # Physical state (12)
+  - {id: lights_on, category: physical, noun: light, plural: lights, predicate: "on", negative: "off"}
+  - {id: windows_open, category: physical, noun: window, plural: windows, predicate: "open", negative: "closed"}
+  - {id: doors_locked, category: physical, noun: door, plural: doors, predicate: "locked", negative: "unlocked"}
+  - {id: plates_clean, category: physical, noun: plate, plural: plates, predicate: "clean", negative: "dirty"}
+  - {id: towels_dry, category: physical, noun: towel, plural: towels, predicate: "dry", negative: "wet"}
+  - {id: screens_active, category: physical, noun: screen, plural: screens, predicate: "active", negative: "inactive"}
+  - {id: ovens_heated, category: physical, noun: oven, plural: ovens, predicate: "heated", negative: "unheated"}
+  - {id: faucets_running, category: physical, noun: faucet, plural: faucets, predicate: "running", negative: "off"}
+  - {id: gates_closed, category: physical, noun: gate, plural: gates, predicate: "closed", negative: "open"}
+  - {id: lamps_lit, category: physical, noun: lamp, plural: lamps, predicate: "lit", negative: "unlit"}
+  - {id: batteries_charged, category: physical, noun: battery, plural: batteries, predicate: "charged", negative: "uncharged"}
+  - {id: machines_operational, category: physical, noun: machine, plural: machines, predicate: "operational", negative: "inoperative"}
+
+  # Observable property (12)
+  - {id: trucks_blue, category: observable, noun: truck, plural: trucks, predicate: "blue", negative: "yellow"}
+  - {id: boxes_labeled, category: observable, noun: box, plural: boxes, predicate: "labeled", negative: "unlabeled"}
+  - {id: cups_cracked, category: observable, noun: cup, plural: cups, predicate: "cracked", negative: "intact"}
+  - {id: flags_red, category: observable, noun: flag, plural: flags, predicate: "red", negative: "white"}
+  - {id: chairs_wooden, category: observable, noun: chair, plural: chairs, predicate: "wooden", negative: "metal"}
+  - {id: envelopes_sealed, category: observable, noun: envelope, plural: envelopes, predicate: "sealed", negative: "open"}
+  - {id: balls_striped, category: observable, noun: ball, plural: balls, predicate: "striped", negative: "plain"}
+  - {id: tiles_green, category: observable, noun: tile, plural: tiles, predicate: "green", negative: "gray"}
+  - {id: bottles_capped, category: observable, noun: bottle, plural: bottles, predicate: "capped", negative: "uncapped"}
+  - {id: folders_blue, category: observable, noun: folder, plural: folders, predicate: "blue", negative: "red"}
+  - {id: markers_permanent, category: observable, noun: marker, plural: markers, predicate: "permanent", negative: "washable"}
+  - {id: helmets_black, category: observable, noun: helmet, plural: helmets, predicate: "black", negative: "white"}
+
+  # Completion/result state (12)
+  - {id: forms_signed, category: completion, noun: form, plural: forms, predicate: "signed", negative: "unsigned"}
+  - {id: files_uploaded, category: completion, noun: file, plural: files, predicate: "uploaded", negative: "not uploaded"}
+  - {id: packages_delivered, category: completion, noun: package, plural: packages, predicate: "delivered", negative: "not delivered"}
+  - {id: documents_stamped, category: completion, noun: document, plural: documents, predicate: "stamped", negative: "unstamped"}
+  - {id: images_scanned, category: completion, noun: image, plural: images, predicate: "scanned", negative: "not scanned"}
+  - {id: applications_processed, category: completion, noun: application, plural: applications, predicate: "processed", negative: "unprocessed"}
+  - {id: reports_submitted, category: completion, noun: report, plural: reports, predicate: "submitted", negative: "not submitted"}
+  - {id: tickets_validated, category: completion, noun: ticket, plural: tickets, predicate: "validated", negative: "not validated"}
+  - {id: orders_fulfilled, category: completion, noun: order, plural: orders, predicate: "fulfilled", negative: "unfulfilled"}
+  - {id: samples_analyzed, category: completion, noun: sample, plural: samples, predicate: "analyzed", negative: "not analyzed"}
+  - {id: ballots_counted, category: completion, noun: ballot, plural: ballots, predicate: "counted", negative: "uncounted"}
+  - {id: invoices_paid, category: completion, noun: invoice, plural: invoices, predicate: "paid", negative: "unpaid"}
+
+  # Institutional/social state (12)
+  - {id: students_admitted, category: social, noun: student, plural: students, predicate: "admitted", negative: "not admitted"}
+  - {id: applications_approved, category: social, noun: application, plural: applications, predicate: "approved", negative: "not approved"}
+  - {id: employees_registered, category: social, noun: employee, plural: employees, predicate: "registered", negative: "unregistered"}
+  - {id: patients_discharged, category: social, noun: patient, plural: patients, predicate: "discharged", negative: "not discharged"}
+  - {id: products_certified, category: social, noun: product, plural: products, predicate: "certified", negative: "uncertified"}
+  - {id: candidates_selected, category: social, noun: candidate, plural: candidates, predicate: "selected", negative: "not selected"}
+  - {id: members_verified, category: social, noun: member, plural: members, predicate: "verified", negative: "unverified"}
+  - {id: vendors_authorized, category: social, noun: vendor, plural: vendors, predicate: "authorized", negative: "unauthorized"}
+  - {id: residents_vaccinated, category: social, noun: resident, plural: residents, predicate: "vaccinated", negative: "unvaccinated"}
+  - {id: workers_trained, category: social, noun: worker, plural: workers, predicate: "trained", negative: "untrained"}
+  - {id: accounts_activated, category: social, noun: account, plural: accounts, predicate: "activated", negative: "not activated"}
+  - {id: licenses_renewed, category: social, noun: license, plural: licenses, predicate: "renewed", negative: "not renewed"}
+
+challenge:
+  - {id: valves_open, category: physical, noun: valve, plural: valves, predicate: "open", negative: "closed"}
+  - {id: freezers_cold, category: physical, noun: freezer, plural: freezers, predicate: "cold", negative: "warm"}
+  - {id: switches_on, category: physical, noun: switch, plural: switches, predicate: "on", negative: "off"}
+  - {id: badges_square, category: observable, noun: badge, plural: badges, predicate: "square", negative: "round"}
+  - {id: cones_orange, category: observable, noun: cone, plural: cones, predicate: "orange", negative: "blue"}
+  - {id: cables_braided, category: observable, noun: cable, plural: cables, predicate: "braided", negative: "smooth"}
+  - {id: receipts_printed, category: completion, noun: receipt, plural: receipts, predicate: "printed", negative: "not printed"}
+  - {id: parcels_sorted, category: completion, noun: parcel, plural: parcels, predicate: "sorted", negative: "unsorted"}
+  - {id: records_archived, category: completion, noun: record, plural: records, predicate: "archived", negative: "not archived"}
+  - {id: permits_issued, category: social, noun: permit, plural: permits, predicate: "issued", negative: "not issued"}
+  - {id: delegates_accredited, category: social, noun: delegate, plural: delegates, predicate: "accredited", negative: "not accredited"}
+  - {id: claims_accepted, category: social, noun: claim, plural: claims, predicate: "accepted", negative: "rejected"}
+

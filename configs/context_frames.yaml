@@ -1,0 +1,244 @@
+# Contexts explicitly manipulate whether exceptions matter for the current conversational goal.
+# All tolerant thresholds are met even in the 4-exception condition (8/12 positive).
+frames:
+  - id: doors_locked
+    noun: door
+    plural: doors
+    predicate: locked
+    negative: unlocked
+    strict: "A safety inspection requires every door in the corridor to be locked. Even one unlocked door means the building fails inspection."
+    tolerant: "The staff only need to block most routes into an unused wing. Having at least eight of the twelve doors locked is sufficient for that purpose."
+    neutral: "A staff member walks through the building and checks the twelve doors in the corridor."
+  - id: windows_closed
+    noun: window
+    plural: windows
+    predicate: closed
+    negative: open
+    strict: "A clean-room test requires every window to be closed. One open window invalidates the test."
+    tolerant: "The goal is only to reduce the draft in the hall. Having at least eight of the twelve windows closed is sufficient."
+    neutral: "A caretaker walks through the hall and checks the twelve windows."
+  - id: lights_off
+    noun: light
+    plural: lights
+    predicate: "off"
+    negative: "on"
+    strict: "A blackout inspection requires every light to be off. One light left on causes a failed inspection."
+    tolerant: "The crew only needs the room dim enough for a projection. Having at least eight of the twelve lights off is sufficient."
+    neutral: "A technician enters the room and checks the twelve lights."
+  - id: machines_stopped
+    noun: machine
+    plural: machines
+    predicate: stopped
+    negative: running
+    strict: "The maintenance lockout requires every machine to be stopped. One running machine makes entry unsafe."
+    tolerant: "The aim is only to reduce factory noise for a short announcement. Having at least eight of the twelve machines stopped is sufficient."
+    neutral: "A supervisor walks down the line and checks the twelve machines."
+  - id: valves_closed
+    noun: valve
+    plural: valves
+    predicate: closed
+    negative: open
+    strict: "A pressure test requires every valve to be closed. One open valve invalidates the test."
+    tolerant: "The crew only needs to slow the flow temporarily. Having at least eight of the twelve valves closed is sufficient."
+    neutral: "An engineer inspects the twelve valves on the line."
+  - id: ovens_cool
+    noun: oven
+    plural: ovens
+    predicate: cool
+    negative: hot
+    strict: "Cleaning may begin only when every oven is cool. One hot oven means the cleaning check fails."
+    tolerant: "The tour only needs most of the kitchen to be comfortable. Having at least eight of the twelve ovens cool is sufficient."
+    neutral: "A manager checks the temperature of the twelve ovens."
+  - id: forms_signed
+    noun: form
+    plural: forms
+    predicate: signed
+    negative: unsigned
+    strict: "The filing rule requires every form to be signed. One unsigned form causes the submission to be rejected."
+    tolerant: "The coordinator only needs a clear majority to plan the event. Having at least eight of the twelve forms signed is sufficient."
+    neutral: "The coordinator opens the folder and checks the twelve forms."
+  - id: packages_delivered
+    noun: package
+    plural: packages
+    predicate: delivered
+    negative: "not delivered"
+    strict: "The contract counts the order complete only if every package is delivered. One missing delivery violates the contract."
+    tolerant: "The shop only needs enough stock for today's display. Having at least eight of the twelve packages delivered is sufficient."
+    neutral: "A clerk reviews the delivery status of the twelve packages."
+  - id: files_uploaded
+    noun: file
+    plural: files
+    predicate: uploaded
+    negative: "not uploaded"
+    strict: "The archive is valid only if every file is uploaded. One missing file makes the archive incomplete."
+    tolerant: "The editor only needs enough material for a preview. Having at least eight of the twelve files uploaded is sufficient."
+    neutral: "An editor checks the upload status of the twelve files."
+  - id: reports_submitted
+    noun: report
+    plural: reports
+    predicate: submitted
+    negative: "not submitted"
+    strict: "The audit can close only if every report is submitted. One missing report keeps it open."
+    tolerant: "The manager only needs enough reports to estimate the weekly trend. Having at least eight of the twelve reports submitted is sufficient."
+    neutral: "The manager checks the submission status of the twelve reports."
+  - id: samples_analyzed
+    noun: sample
+    plural: samples
+    predicate: analyzed
+    negative: "not analyzed"
+    strict: "The protocol requires every sample to be analyzed. One unanalyzed sample invalidates the batch."
+    tolerant: "The team only needs a preliminary pattern. Having at least eight of the twelve samples analyzed is sufficient."
+    neutral: "A scientist reviews the status of the twelve samples."
+  - id: invoices_paid
+    noun: invoice
+    plural: invoices
+    predicate: paid
+    negative: unpaid
+    strict: "The account closes only when every invoice is paid. One unpaid invoice keeps it open."
+    tolerant: "The supplier only needs enough cash for this week's shipment. Having at least eight of the twelve invoices paid is sufficient."
+    neutral: "An accountant reviews the twelve invoices."
+  - id: students_registered
+    noun: student
+    plural: students
+    predicate: registered
+    negative: unregistered
+    strict: "The roster is certified only if every student is registered. One unregistered student blocks certification."
+    tolerant: "The instructor only needs enough registrations to run the seminar. Having at least eight of the twelve students registered is sufficient."
+    neutral: "The instructor checks the registration status of the twelve students."
+  - id: employees_trained
+    noun: employee
+    plural: employees
+    predicate: trained
+    negative: untrained
+    strict: "The unit passes compliance only if every employee is trained. One untrained employee causes failure."
+    tolerant: "The supervisor only needs enough trained staff for the daytime shift. Having at least eight of the twelve employees trained is sufficient."
+    neutral: "The supervisor checks the training status of the twelve employees."
+  - id: patients_discharged
+    noun: patient
+    plural: patients
+    predicate: discharged
+    negative: "not discharged"
+    strict: "The ward can close only if every patient is discharged. One remaining patient keeps it open."
+    tolerant: "The hospital only needs enough free beds for the night shift. Having at least eight of the twelve patients discharged is sufficient."
+    neutral: "A nurse checks the status of the twelve patients."
+  - id: products_certified
+    noun: product
+    plural: products
+    predicate: certified
+    negative: uncertified
+    strict: "The shipment is approved only if every product is certified. One uncertified product blocks approval."
+    tolerant: "The retailer only needs enough certified products for a small display. Having at least eight of the twelve products certified is sufficient."
+    neutral: "An inspector checks the certification status of the twelve products."
+  - id: candidates_approved
+    noun: candidate
+    plural: candidates
+    predicate: approved
+    negative: "not approved"
+    strict: "The slate is released only if every candidate is approved. One unapproved candidate blocks release."
+    tolerant: "The organizer only needs enough approved candidates to fill the available roles. Having at least eight of the twelve candidates approved is sufficient."
+    neutral: "The organizer reviews the status of the twelve candidates."
+  - id: accounts_activated
+    noun: account
+    plural: accounts
+    predicate: activated
+    negative: "not activated"
+    strict: "The migration succeeds only if every account is activated. One inactive account counts as a failure."
+    tolerant: "The team only needs enough active accounts for a pilot session. Having at least eight of the twelve accounts activated is sufficient."
+    neutral: "An administrator checks the twelve accounts."
+  - id: permits_issued
+    noun: permit
+    plural: permits
+    predicate: issued
+    negative: "not issued"
+    strict: "The project starts only if every permit is issued. One missing permit blocks the start."
+    tolerant: "The crew only needs enough permits for the first phase. Having at least eight of the twelve permits issued is sufficient."
+    neutral: "A coordinator checks the status of the twelve permits."
+  - id: badges_verified
+    noun: badge
+    plural: badges
+    predicate: verified
+    negative: unverified
+    strict: "Entry is authorized only if every badge is verified. One unverified badge fails the security check."
+    tolerant: "The receptionist only needs enough verified badges to admit the main group. Having at least eight of the twelve badges verified is sufficient."
+    neutral: "A receptionist checks the twelve badges."
+  - id: bottles_sealed
+    noun: bottle
+    plural: bottles
+    predicate: sealed
+    negative: unsealed
+    strict: "The batch passes inspection only if every bottle is sealed. One unsealed bottle fails the batch."
+    tolerant: "The photographer only needs enough sealed bottles for the front display. Having at least eight of the twelve bottles sealed is sufficient."
+    neutral: "A worker inspects the twelve bottles."
+  - id: boxes_labeled
+    noun: box
+    plural: boxes
+    predicate: labeled
+    negative: unlabeled
+    strict: "The shipment may leave only if every box is labeled. One unlabeled box blocks departure."
+    tolerant: "The sorter only needs enough labeled boxes to fill the first truck. Having at least eight of the twelve boxes labeled is sufficient."
+    neutral: "A sorter checks the twelve boxes."
+  - id: envelopes_sealed
+    noun: envelope
+    plural: envelopes
+    predicate: sealed
+    negative: open
+    strict: "The mailing passes inspection only if every envelope is sealed. One open envelope fails the check."
+    tolerant: "The assistant only needs enough sealed envelopes for the morning collection. Having at least eight of the twelve envelopes sealed is sufficient."
+    neutral: "An assistant checks the twelve envelopes."
+  - id: chairs_clean
+    noun: chair
+    plural: chairs
+    predicate: clean
+    negative: dirty
+    strict: "The room passes the hygiene inspection only if every chair is clean. One dirty chair causes failure."
+    tolerant: "The host only needs enough clean chairs for the expected guests. Having at least eight of the twelve chairs clean is sufficient."
+    neutral: "The host checks the twelve chairs."
+  - id: helmets_fastened
+    noun: helmet
+    plural: helmets
+    predicate: fastened
+    negative: unfastened
+    strict: "The team may start only if every helmet is fastened. One unfastened helmet stops the start."
+    tolerant: "The photographer only needs enough fastened helmets for the main group photo. Having at least eight of the twelve helmets fastened is sufficient."
+    neutral: "A coach checks the twelve helmets."
+  - id: tickets_validated
+    noun: ticket
+    plural: tickets
+    predicate: validated
+    negative: "not validated"
+    strict: "The booking is complete only if every ticket is validated. One invalid ticket keeps it incomplete."
+    tolerant: "The guide only needs enough valid tickets for the first tour group. Having at least eight of the twelve tickets validated is sufficient."
+    neutral: "A guide checks the twelve tickets."
+  - id: ballots_counted
+    noun: ballot
+    plural: ballots
+    predicate: counted
+    negative: uncounted
+    strict: "The official total may be announced only if every ballot is counted. One uncounted ballot blocks the announcement."
+    tolerant: "The analyst only needs enough counted ballots for a rough rehearsal estimate. Having at least eight of the twelve ballots counted is sufficient."
+    neutral: "An analyst checks the status of the twelve ballots."
+  - id: orders_processed
+    noun: order
+    plural: orders
+    predicate: processed
+    negative: unprocessed
+    strict: "The queue closes only if every order is processed. One unprocessed order keeps it open."
+    tolerant: "The kitchen only needs enough processed orders to prepare the first delivery run. Having at least eight of the twelve orders processed is sufficient."
+    neutral: "A clerk reviews the twelve orders."
+  - id: rooms_vacant
+    noun: room
+    plural: rooms
+    predicate: vacant
+    negative: occupied
+    strict: "The floor can be fumigated only if every room is vacant. One occupied room prevents treatment."
+    tolerant: "The film crew only needs enough vacant rooms for its equipment. Having at least eight of the twelve rooms vacant is sufficient."
+    neutral: "A manager checks the twelve rooms."
+  - id: buses_ready
+    noun: bus
+    plural: buses
+    predicate: ready
+    negative: "not ready"
+    strict: "The convoy departs only if every bus is ready. One unready bus delays departure."
+    tolerant: "The organizer only needs enough ready buses for the expected passengers. Having at least eight of the twelve buses ready is sufficient."
+    neutral: "A dispatcher checks the twelve buses."
+
