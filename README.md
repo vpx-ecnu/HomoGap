@@ -1,18 +1,105 @@
-# HomoGap
+# Decodable Semantics, Divergent Decisions: Plural Homogeneity in Language Models
 
-Reference implementation for a controlled study of **plural homogeneity and
-non-maximality**: how a system maps a fully specified situation onto a truth
-verdict for bare plural definites versus explicit quantifiers.
+Official code for the AAAI 2027 paper.
 
-This archive is the runnable core of the study: stimulus generation, the exact
-prompts, the response parsers, the metric definitions, and a resumable request
-runner. It contains no model outputs, no participant data and no credentials.
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-HomoGap-yellow)](https://huggingface.co/datasets/wuji111/HomoGap)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-## Dataset
+**HomoGap** is a controlled diagnostic suite for plural homogeneity and
+non-maximality in language models. It holds a fully specified situation fixed and
+varies only the noun phrase — *the lights are on* versus *all / none / some / not
+all the lights are on* — so that a model's three-way truth judgement (`True` /
+`False` / `Neither`) reveals whether it tracks the construction or just the world
+state. A second set varies the conversational goal to probe contextual
+non-maximality.
 
-The stimuli and gold labels are released separately on Hugging Face:
+This repository contains the stimulus generator, every prompt template used in
+the paper, the response parsers, the metric definitions, and a resumable runner
+for OpenAI-compatible endpoints.
 
-**<https://huggingface.co/datasets/wuji111/HomoGap>**
+## Installation
+
+```bash
+git clone https://github.com/vpx-ecnu/HomoGap.git
+cd HomoGap
+python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+cp .env.example .env                             # then fill in your endpoint
+```
+
+Requires Python 3.11+. Dependencies: `httpx`, `numpy`, `pandas`, `pyarrow`,
+`PyYAML`. `.env` holds exactly two settings:
+
+```bash
+HOMOGAP_API_BASE_URL=https://your-endpoint.example/v1
+HOMOGAP_API_KEY=sk-...
+```
+
+`HOMOGAP_API_KEYS` accepts a comma-separated list and rotates keys round-robin if
+your endpoint rate-limits per key.
+
+## Quick start
+
+The stimuli are deterministic — generation reproduces the released files byte for
+byte — so you never need to download anything to start.
+
+```bash
+homogap-generate                                  # -> data/generated/*.jsonl
+homogap-run --model model_01 --suite pilot --dry-run   # inspect the plan, cost nothing
+homogap-run --model model_01 --suite pilot              # 132 small jobs as a smoke test
+homogap-compact                                   # data/raw/*.jsonl -> data/processed/*.parquet
+```
+
+Model routes live in `configs/models.yaml`. Replace each `api_model` with the name
+your endpoint expects; everything else (temperature, max tokens, seeds, routing)
+is fixed per suite.
+
+## Running a model
+
+```bash
+homogap-run --model model_01 --suite full --concurrency 8
+```
+
+`homogap-run` writes an append-only JSONL log at `data/raw/<model_id>.jsonl`.
+Every line records the request, the raw response, the parsed label and the token
+usage. Re-running the same command **resumes**: jobs that already completed
+successfully are skipped, never duplicated. This makes long runs interruptible and
+cheap to audit.
+
+`--suite` selects what to run:
+
+| suite | jobs | varies |
+|---|---:|---|
+| `baseline` | 3,240 | the main three-way judgement (P0) |
+| `interfaces` | 12,960 | output format: binary, two-question, 1–7 graded |
+| `interventions` | 12,960 | four prompt interventions: rule, decomposition, contrast, demonstrations |
+| `diagnostics` | 1,620 | world-state recall, quantifier knowledge, behaves-like-*all* |
+| `context` | 540 | the contextual non-maximality set |
+| `robustness` | 9,000 | 600-item subset × 5 conditions × 3 paraphrases |
+| `stability` | 6,000 | 600-item subset × 10 samples at temperature 0.7 |
+| `probabilities` | 3,240 | answer-token log-probabilities |
+| `reasoning` | 1,800 | reasoning effort: none / low / high |
+| `full` | 46,320 | everything except `probabilities` and `reasoning` |
+
+Job identity is content-addressed:
+
+```
+job_id = sha256(model | item_id | condition | variant | repeat | temperature |
+                reasoning | max_tokens | routing | prompt_fingerprint)[:20]
+```
+
+Because the prompt itself is part of the identity, editing a prompt creates new
+jobs instead of silently mixing two prompts inside one result file. `--dry-run`
+prints the resolved plan and the per-condition job counts without sending a single
+request; use `homogap.prompts.prompt_preview()` to inspect the exact text of any
+condition.
+
+## Data
+
+The released stimuli and gold labels:
+
+> **[wuji111/HomoGap](https://huggingface.co/datasets/wuji111/HomoGap)** — configs `core` and `context`
 
 ```python
 from datasets import load_dataset
@@ -21,114 +108,50 @@ core = load_dataset("wuji111/HomoGap", "core")      # development / test / chall
 context = load_dataset("wuji111/HomoGap", "context", split="test")
 ```
 
-You do not need the dataset to run the code — `homogap-generate` regenerates it
-byte for byte — but the released files are the ones the paper's numbers were
-computed from.
-
-## What is here
-
-```
-pyproject.toml
-.env.example                  generic endpoint configuration
-configs/
-  core_frames.yaml            60 lexical frames (48 main + 12 held out)
-  context_frames.yaml         30 frames with strict / tolerant / neutral contexts
-  models.yaml                 12 routes, anonymised where hosted by alias
-src/homogap/
-  generator.py                symbolic generation + invariant validation
-  prompts.py                  label maps, all prompt conditions
-  parsing.py                  five response parsers
-  providers.py                async client for any OpenAI-compatible endpoint
-  runner.py                   job planning, deterministic ids, resumable execution
-  compact.py                  JSONL logs -> analysis-ready Parquet
-  metrics.py                  GRR / OGR / SHS / PHR / ECA / context effect
-tests/                        generator, parsing, compaction, job planning, metrics
-```
-
-## What is omitted
-
-Deliberately excluded from this release: collected responses, the
-table and figure layer, hidden-state probing, human-participant materials,
-provider-specific configuration, cluster scripts, logs and caches. The metric
-definitions in `metrics.py` are complete, so every reported quantity can be
-recomputed from the compacted responses; only the plotting/table formatting code
-is not included.
-
-## Install
-
-```bash
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
-cp .env.example .env      # then edit
-```
-
-Requires Python 3.11+. Dependencies: `httpx`, `numpy`, `pandas`, `pyarrow`,
-`PyYAML` (plus `pytest` for the tests).
-
-## Workflow
-
-```bash
-# 1. stimuli (3,240 Core + 540 Context items, deterministic)
-homogap-generate                       # -> data/generated/*.jsonl
-```
-
-Alternatively, download the released copy from
-<https://huggingface.co/datasets/wuji111/HomoGap> and drop
-`data/core/*.jsonl` into `data/generated/` as `homogap_core.jsonl` /
-`homogap_context.jsonl`.
-
-Generation is exact: the command reproduces the distributed
-`homogap_core.jsonl` (sha256 `5bec19ed59ddce57…`) and
-`homogap_context.jsonl` (sha256 `6d05abc8d40399a0…`) byte for byte.
-
-```bash
-# 2. check the plan without spending anything
-homogap-run --model model_01 --suite full --dry-run
-homogap-run --model model_01 --suite baseline --limit 20
-
-# 3. run a suite (append-only; re-running resumes, never duplicates)
-homogap-run --model model_01 --suite full --concurrency 8
-
-# 4. flatten the logs
-homogap-compact                        # -> data/processed/model_01.parquet
-```
-
-`homogap-run` writes `data/raw/<model_id>.jsonl`. Each line is one job: the
-request, the raw response, the parsed label and the usage record. Re-running the
-same command skips jobs already completed successfully.
-
-## Suites
-
-| suite | jobs | what it varies |
+| config | items | splits |
 |---|---:|---|
-| `baseline` | 3,240 | the P0 three-way judgement |
-| `interfaces` | 12,960 | binary / two-question / 1–7 graded output |
-| `interventions` | 12,960 | four prompt interventions (rule, decomposition, contrast, demonstrations) |
-| `diagnostics` | 1,620 | world-state recall, quantifier knowledge, "behaves like *all*" |
-| `context` | 540 | contextual non-maximality items |
-| `robustness` | 9,000 | 600-item subset × five conditions × three paraphrases |
-| `stability` | 6,000 | 600-item subset × ten samples at temperature 0.7 |
-| `probabilities` | 3,240 | answer-token log-probabilities |
-| `reasoning` | 1,800 | reasoning effort none / low / high |
-| `full` | 46,320 | all of the above except probabilities and reasoning |
+| `core` | 3,240 | `development` 480 · `test` 2,400 · `challenge` 360 |
+| `context` | 540 | `test` |
 
-`pilot` plans a small development-split subset for smoke tests.
+`test` is the confirmatory split; `development` is for prompt/interface work and
+should not be reported as a result; `challenge` uses held-out lexical frames and a
+narrative premise format. The HF dataset card documents all fields.
 
-## How a job is identified
+To run on the released files instead of regenerating, put them at
+`data/generated/homogap_core.jsonl` and `data/generated/homogap_context.jsonl`.
 
+## Metrics
+
+`homogap.metrics` implements the quantities reported in the paper. For a fixed
+world state, the bare plural and the four explicit quantifiers are compared:
+
+- **GRR** — share of mixed-world bare plural items answered `Neither`
+- **OGR** — the same for the explicit quantifiers, averaged with equal weight per
+  construction (macro, not pooled)
+- **SHS** — `GRR − OGR`, the construction-selective gap; 0 for a model that
+  answers by world state, 1 for one that tracks the noun phrase
+- **PHR** — share of worlds where both the affirmative and the negative bare plural
+  are answered `Neither`
+- **ECA** — accuracy of the explicit quantifiers across all world states
+- **context effect** — tolerant-minus-strict rating shift for the bare plural, with
+  the shift for the corresponding `all` sentence subtracted
+
+```python
+import pandas as pd
+from homogap.metrics import core_metrics
+
+df = pd.read_parquet("data/processed/model_01.parquet")
+core_metrics(df, condition="p0", split="test")
 ```
-job_id = sha256(model | item_id | condition | variant | repeat | temperature |
-                reasoning | max_tokens | routing | prompt_fingerprint)[:20]
-```
 
-The prompt fingerprint is part of the identity, so editing a prompt string
-creates new jobs instead of silently mixing two prompts in one result set. This
-is what makes the append-only logs safe to resume and safe to audit.
+The metric layer is complete, so every number in the paper can be recomputed from
+the compacted responses. The table and figure formatting scripts are not part of
+this release.
 
-## Response formats
+## Prompts and answer parsing
 
-Every condition asks for a short answer and is parsed by a dedicated parser
-(`parsing.py`), so a formatting failure is recorded rather than guessed:
+Each condition asks for a short answer and has its own parser, so a formatting
+failure is recorded rather than silently guessed:
 
 | condition | requested output | parser |
 |---|---|---|
@@ -136,62 +159,46 @@ Every condition asks for a short answer and is parsed by a dedicated parser
 | `binary` | `T` or `F` | `binary` |
 | `dual_true`, `dual_false` | `Y` or `N` | `yes_no` |
 | `graded` | integer 1–7 | `rating` |
-| `p2`, `p3` | JSON object with a `label` field | `structured_ternary` |
-| `diag_*`, `context` | JSON object | `diagnostic_json` / `context_json` |
+| `p2`, `p3` | JSON with a `label` field | `structured_ternary` |
+| `diag_*`, `context` | JSON object | `diagnostic_json`, `context_json` |
 
-The A/B/C ⇄ `True`/`False`/`Neither` mapping is randomised per item
-(`label_map_version` 1–3, assigned by item hash); always decode through the
-item's own map before comparing with the gold label.
+The A/B/C ⇄ `True`/`False`/`Neither` mapping rotates across items
+(`label_map_version` 1–3, assigned by item hash). Decode a returned code through
+the item's own map before comparing with the gold label — otherwise a fixed code
+preference looks like a semantic one. `homogap.prompts.prompt_preview()` prints any
+condition rendered on any item, which is the fastest way to check what a model
+actually saw.
 
-## Metrics
+## Repository layout
 
-`metrics.py` implements the quantities reported in the paper. For a fixed world
-state, the bare plural and the four explicit quantifiers are compared:
-
-- **GRR** — share of mixed-world bare plural items answered `Neither`.
-- **OGR** — the same for the four explicit quantifiers, averaged with equal
-  weight per construction (a macro average, not pooled).
-- **SHS** — `GRR − OGR`, the construction-selective gap.
-- **PHR** — share of worlds where both the affirmative and the negative bare
-  plural are answered `Neither`.
-- **ECA** — accuracy of the four explicit quantifiers across all world states.
-- Context effect — the tolerant-minus-strict rating shift for the bare plural,
-  with the shift for the corresponding `all` sentence subtracted.
+```
+configs/
+  core_frames.yaml       60 lexical frames (48 main + 12 held out)
+  context_frames.yaml    30 frames with strict / tolerant / neutral contexts
+  models.yaml            12 model routes
+src/homogap/
+  generator.py           symbolic stimulus generation + invariant checks
+  prompts.py             label maps and all prompt conditions
+  parsing.py             five response parsers
+  providers.py           async client for OpenAI-compatible endpoints
+  runner.py              job planning, deterministic ids, resumable execution
+  compact.py             JSONL logs -> analysis-ready Parquet
+  metrics.py             GRR / OGR / SHS / PHR / ECA / context effect
+tests/                   generation, parsing, compaction, planning, metrics
+```
 
 ## Tests
 
 ```bash
-pytest -q
+pytest -q          # 18 tests, ~4s, no network
 ```
 
-The suite checks the design counts (3,240 / 540 / 46,320), the label rules, the
-parser behaviour on malformed output, the compaction rule (one finalized
-response per job), and that the metric layer separates a construction-selective
+The suite pins the design counts (3,240 / 540 / 46,320), the label rules, the
+parser behaviour on malformed output, the compaction rule (one finalized response
+per job), and checks that the metric layer separates a construction-selective
 responder from a world-state heuristic.
 
-## Configuration
-
-`providers.py` contains no endpoint, credential, provider alias or internal
-path. At runtime it reads:
-
-```
-HOMOGAP_API_BASE_URL   any OpenAI-compatible base URL
-HOMOGAP_API_KEY        one key, or
-HOMOGAP_API_KEYS       comma-separated keys, rotated round-robin
-```
-
-Two routes in `configs/models.yaml` were served under a provider-hosted alias
-and are given neutral ids (`model_06`, `model_07`); their reported model family
-is kept because it matters for interpreting the results. Replace every
-`api_model` string with the names your endpoint expects.
-
-## Licence
-
-MIT. Copyright (c) 2026 The HomoGap Authors. The full text is in `LICENSE`.
-
 ## Citation
-
-If you use this code or the accompanying data, please cite:
 
 ```bibtex
 @inproceedings{liu2027homogap,
@@ -202,3 +209,6 @@ If you use this code or the accompanying data, please cite:
 }
 ```
 
+## License
+
+[MIT](LICENSE).
