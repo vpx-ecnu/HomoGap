@@ -1,6 +1,6 @@
-# Decodable Semantics, Divergent Decisions: Plural Homogeneity in Language Models
+# HomoGap
 
-Official code for the AAAI 2027 paper.
+**Decodable Semantics, Divergent Decisions: Plural Homogeneity in Language Models** — AAAI 2027
 
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-HomoGap-yellow)](https://huggingface.co/datasets/wuji111/HomoGap)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
