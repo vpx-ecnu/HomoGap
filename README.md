@@ -1,4 +1,4 @@
-# HomoGap — experimental code (v1.0)
+# HomoGap
 
 Reference implementation for a controlled study of **plural homogeneity and
 non-maximality**: how a system maps a fully specified situation onto a truth
@@ -202,6 +202,3 @@ If you use this code or the accompanying data, please cite:
 }
 ```
 
-## Checksums
-
-`SHA256SUMS.txt` lists every file in this archive.
